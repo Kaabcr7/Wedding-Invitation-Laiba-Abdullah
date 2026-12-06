@@ -19,8 +19,11 @@ addEventListener("touchend",e=>{if(y0==null||cur<1)return;const d=e.changedTouch
 addEventListener("wheel",e=>{if(cur<1)return;e.deltaY>20?show(cur+1):e.deltaY<-20&&back()},{passive:true});
 addEventListener("keydown",e=>{if(cur<1)return;if(e.key==="ArrowDown")show(cur+1);if(e.key==="ArrowUp")back()});
 function back(){ if(busy||cur<=1)return; busy=true; cur--; slides.forEach((s,k)=>{s.classList.toggle("gone",k<cur);s.classList.toggle("now",k===cur)}); next.hidden=false; setTimeout(()=>busy=false,1100);}
-// calendar
+// calendar — opens Google Calendar directly (works on Android & iOS, no file download needed)
 document.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{const e=EV[b.dataset.ev];
- const esc=s=>s.replace(/,/g,"\\,");
- const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding//EN","BEGIN:VEVENT","UID:ev"+b.dataset.ev+"@wedding","DTSTAMP:20261205T000000Z","DTSTART:"+e.s,"DTEND:"+e.e,"SUMMARY:"+esc("Laiba & Abdullah - "+e.t),"LOCATION:"+esc(e.l),"END:VEVENT","END:VCALENDAR"].join("\r\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=e.t.split(" ")[0]+".ics";a.click();});
+ const url="https://calendar.google.com/calendar/render?action=TEMPLATE"
+  +"&text="+encodeURIComponent("Laiba & Abdullah – "+e.t)
+  +"&dates="+e.s+"/"+e.e
+  +"&location="+encodeURIComponent(e.l)
+  +"&details="+encodeURIComponent("You are warmly invited to the wedding of Laiba & Abdullah.");
+ window.open(url,"_blank","noopener");});
